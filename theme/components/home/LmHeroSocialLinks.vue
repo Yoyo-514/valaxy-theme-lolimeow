@@ -46,7 +46,7 @@ const props = defineProps<{
 .lm-hero-social-link {
   @apply inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-250 ease-out;
   @include lm-surface-panel(
-    color-mix(in srgb, var(--lm-c-bg-glass) 58%, transparent),
+    color-mix(in srgb, var(--lm-c-bg-glass) 78%, transparent),
     color-mix(in srgb, var(--lm-c-border) 62%, transparent),
     0 8px 16px rgb(15 23 42 / 0.08)
   );
