@@ -57,6 +57,12 @@
   .va-footnote-arrow {
     fill: var(--lm-surface-reading-bg);
   }
+
+  // 作者旁注（`[^author-*]`）的标题行，与普通脚注预览区分。
+  .va-footnote-label {
+    color: var(--lm-c-primary-text);
+    font-size: 0.8125rem;
+  }
 }
 
 .markdown-body .va-footnote-preview {
