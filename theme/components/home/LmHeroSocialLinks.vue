@@ -48,8 +48,7 @@ const props = defineProps<{
   @include lm-surface-panel(
     color-mix(in srgb, var(--lm-c-bg-glass) 58%, transparent),
     color-mix(in srgb, var(--lm-c-border) 62%, transparent),
-    0 8px 16px rgb(15 23 42 / 0.08),
-    var(--lm-hero-surface-blur)
+    0 8px 16px rgb(15 23 42 / 0.08)
   );
   color: var(--lm-hero-social-color);
   opacity: 0.9;
