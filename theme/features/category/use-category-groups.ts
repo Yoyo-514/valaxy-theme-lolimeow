@@ -1,5 +1,5 @@
-import { useSiteStore } from 'valaxy'
 import { computed } from 'vue'
+import { useSitePosts } from '../../shared/site'
 import { buildCategoryTree, countCategoryNodes } from './category'
 
 /**
@@ -8,9 +8,9 @@ import { buildCategoryTree, countCategoryNodes } from './category'
  * @returns 响应式分类树、真实分类总数与公开文章总数。
  */
 export function useCategoryGroups() {
-  const site = useSiteStore()
+  const posts = useSitePosts()
 
-  const categories = computed(() => buildCategoryTree(site.postList ?? []))
+  const categories = computed(() => buildCategoryTree(posts.value))
   const totalCategories = computed(() => countCategoryNodes(categories.value))
 
   /**

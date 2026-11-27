@@ -1,5 +1,6 @@
-import { useSiteConfig, useSiteStore } from 'valaxy'
+import { useSiteConfig } from 'valaxy'
 import { computed } from 'vue'
+import { useSitePosts } from '../../shared/site'
 import { buildArchiveGroups } from './archive'
 
 /**
@@ -8,10 +9,10 @@ import { buildArchiveGroups } from './archive'
  * @returns 响应式归档分组与公开文章总数。
  */
 export function useArchiveGroups() {
-  const site = useSiteStore()
+  const posts = useSitePosts()
   const config = useSiteConfig()
 
-  const groups = computed(() => buildArchiveGroups(site.postList ?? [], config.value.timezone))
+  const groups = computed(() => buildArchiveGroups(posts.value, config.value.timezone))
   const totalPosts = computed(() => groups.value.reduce((total, group) => total + group.count, 0))
 
   return {
