@@ -155,7 +155,7 @@ pnpm test:browser
 pnpm -C theme pack
 ```
 
-The theme ships source. Framework entries live in `components/`, `layouts/`, and `pages/`. Larger features use `background/runtime`, `hero/motto`, `home/history`, `home/pagination`, and `navigation/drawer` subdirectories. Shared browser utilities live in `shared/`; configuration and build code live in `node/`. Tests are grouped under `tests/unit` and `tests/browser`.
+The theme ships source. Framework entries live in `App.vue`, `components/`, `layouts/`, and `pages/`. Larger features use `background/runtime`, `hero/motto`, `home/history`, `home/pagination`, and `navigation/drawer` subdirectories. Shared browser utilities live in `shared/`; configuration and build code live in `node/`. Tests are grouped under `tests/unit` and `tests/browser`.
 
 Import browser APIs from `valaxy-theme-lolimeow/client` and Node configuration or types from the root entry. Internal `features/` paths can change; site extensions should prefer the public client entry.
 

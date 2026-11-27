@@ -149,7 +149,7 @@ pnpm test:browser
 pnpm -C theme pack
 ```
 
-主题按源码发布：`components/`、`layouts/`、`pages/` 是框架入口；`features/` 按功能组织，较大的功能再分为 `background/runtime`、`hero/motto`、`home/history`、`home/pagination` 和 `navigation/drawer`。`shared/` 存放浏览器和通用工具，`node/` 负责配置与构建，测试分为 `tests/unit` 和 `tests/browser`。
+主题按源码发布：`App.vue`、`components/`、`layouts/`、`pages/` 是框架入口；`features/` 按功能组织，较大的功能再分为 `background/runtime`、`hero/motto`、`home/history`、`home/pagination` 和 `navigation/drawer`。`shared/` 存放浏览器和通用工具，`node/` 负责配置与构建，测试分为 `tests/unit` 和 `tests/browser`。
 
 浏览器 API 从 `valaxy-theme-lolimeow/client` 导入，Node 配置与类型从根入口导入。`features/` 内部路径随实现调整，站点扩展优先使用公开 client 入口。
 

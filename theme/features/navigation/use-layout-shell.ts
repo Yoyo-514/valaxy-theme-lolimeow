@@ -9,9 +9,11 @@ import { useMobileDrawer } from './use-mobile-drawer'
 import { useNavbarVisibility } from './use-navbar-visibility'
 
 /**
- * 汇总页面布局壳层所需的导航、抽屉、搜索、公告与顶栏显示状态。
+ * 汇总常驻壳层所需的导航、抽屉、搜索、阅读表层与顶栏显示状态。
  *
- * @returns 布局组件可直接消费的响应式状态与交互方法。
+ * 只由主题的 `App.vue` 调用一次：抽屉、搜索与顶栏显隐状态在整个会话内只有一份。
+ *
+ * @returns 壳层组件可直接消费的响应式状态与交互方法。
  */
 export function useLayoutShell() {
   const themeConfig = useThemeConfig()
@@ -33,11 +35,6 @@ export function useLayoutShell() {
       ? (themeConfig.value.hero.height || '100vh')
       : '0px',
   }))
-
-  const showGlobalNotice = computed(() => {
-    const notice = themeConfig.value.notice
-    return !isHomeLayout.value && notice.enable && notice.scope === 'global' && Boolean(notice.message?.trim())
-  })
 
   // 头部壳层的显示状态必须同时考虑 drawer/search 的打开状态。
   // 否则导航虽然被滚动逻辑隐藏了，但抽屉或搜索层还在屏幕上，会出现“壳层和浮层脱节”。
@@ -63,7 +60,6 @@ export function useLayoutShell() {
     navItems,
     openSearch,
     pageSurfaceStyle,
-    showGlobalNotice,
     toggleDrawer,
   }
 }

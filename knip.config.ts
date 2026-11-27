@@ -20,6 +20,7 @@ export default {
       // Valaxy 自动发现组件、布局、页面和 setup；公开入口供站点消费。
       entry: [
         'valaxy.config.ts',
+        'App.vue',
         'components/**/*.vue',
         'layouts/**/*.vue',
         'pages/**/*.vue',

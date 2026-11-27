@@ -29,6 +29,7 @@
   "module": "index.ts",
   "types": "types/index.d.ts",
   "files": [
+    "App.vue",
     "client",
     "components",
     "features",

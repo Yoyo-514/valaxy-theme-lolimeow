@@ -8,6 +8,9 @@
 - 本仓库的 Markdown 入口是 `theme/components/core/ValaxyMain.vue`，不是通用 skill 示例中的顶层路径。
 - 保留 `ValaxyMd` 的渲染链路。大纲继续在独立子组件中使用 `useOutline()`，不要在 Markdown 父组件里重复订阅内容更新。
 - `styles/index.ts` 是样式入口，避免从多个 setup 文件重复引入同一份样式。
+- `theme/App.vue` 是常驻壳层：Valaxy 只挂载它一次，位于路由视图之外，与各布局是兄弟节点。背景、阅读表层、导航、抽屉、搜索弹层、回顶按钮放在这里；每个布局文件各自包一层 `<Layout>`，跨布局切页会整体重建，所以需要跨页保持的状态不能放进 `components/core/layout.vue`。
+- `App.vue` 与布局之间不能用 `provide` / `inject` 传值。两者靠 `styles/main.scss` 里的 `#app { relative isolate }` 共用一个层叠上下文，`--lm-z-*` 在其中直接比较；阅读表层相对 `#app` 绝对定位。
+- Valaxy 对 `layout: empty` 的页面不渲染主题 `App.vue`；站点自定义的其它布局即使不使用 `<Layout>` 也会带上背景和导航。
 
 ## 组件封面
 
@@ -54,7 +57,7 @@
 ## 滚动性能
 
 - 全局背景层 `LmBackgroundLayer` 靠容器的 `position: fixed` 固定，图层不使用 `background-attachment: fixed`：后者让浏览器每次滚动都重绘整层（1x 屏实测同一段滚动的光栅任务 1233 → 272）。`fixed` 只是 Hero 封面的配置项。
-- 整页阅读表层（`layout.vue` 的 `.lm-page-surface-layer`）后面只有静止的壁纸，不使用 `backdrop-filter`：非首页直接给 `LmBackgroundLayer` 的图片层加 `filter`；首页 Hero 区要露出清晰壁纸，表层内另放一份 `blurred` 副本，由表层的 `clip-path: inset(0)` 裁到阅读区域。两份视图共用 `useAppBackgroundLayers()` 的同一份状态，该组合式函数每个页面只调用一次，否则随机图会出现两张不同的图。
+- 整页阅读表层（`App.vue` 的 `.lm-page-surface-layer`）后面只有静止的壁纸，不使用 `backdrop-filter`：非首页直接给 `LmBackgroundLayer` 的图片层加 `filter`；首页 Hero 区要露出清晰壁纸，表层内另放一份 `blurred` 副本，由表层的 `clip-path: inset(0)` 裁到阅读区域。两份视图共用 `useAppBackgroundLayers()` 的同一份状态，该组合式函数只在 `App.vue` 调用一次，否则随机图会出现两张不同的图。
 - 阅读表层已经带着模糊过的壁纸。叠在它上面的容器用 `lm-surface-panel` 的默认值（不输出 `backdrop-filter`）；只有直接压在未模糊内容上的容器（导航、Hero 部件、移动端抽屉、弹层）才传 `$blur`。
 - 模糊成本主要按可见元素个数算，每个 `backdrop-filter` 元素都是一次离屏合成：Hero 的 11 个社交图标各占视口 0.4%，合计比整屏表层还贵，所以图标只用半透明底。成组的小部件不要逐个加模糊。
 

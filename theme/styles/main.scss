@@ -16,6 +16,13 @@ textarea {
   caret-color: var(--lm-c-primary-text);
 }
 
+// 主题的层级令牌（--lm-z-*）只在 #app 内相互比较：App.vue 的常驻壳层与各布局是兄弟节点，
+// 由 #app 统一建立层叠上下文，同时作为阅读表层的定位容器。
+// 传送到 #app 之外的弹层（脚注预览、图片放大等）始终位于主题之上。
+#app {
+  @apply relative isolate antialiased;
+}
+
 #nprogress {
   pointer-events: none;
 
