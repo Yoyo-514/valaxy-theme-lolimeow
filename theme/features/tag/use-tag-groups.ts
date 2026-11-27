@@ -1,3 +1,4 @@
+import { useSiteConfig } from 'valaxy'
 import { computed } from 'vue'
 import { useSitePosts } from '../../shared/site'
 import { buildTagGroups, countTaggedPosts } from './tag'
@@ -9,8 +10,9 @@ import { buildTagGroups, countTaggedPosts } from './tag'
  */
 export function useTagGroups() {
   const posts = useSitePosts()
+  const config = useSiteConfig()
 
-  const groups = computed(() => buildTagGroups(posts.value))
+  const groups = computed(() => buildTagGroups(posts.value, config.value.lang))
   const totalTags = computed(() => groups.value.length)
   const totalPosts = computed(() => countTaggedPosts(groups.value))
 

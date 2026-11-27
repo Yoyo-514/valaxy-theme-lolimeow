@@ -56,13 +56,14 @@ export function createTagId(name: string) {
  *
  * @param left - 左侧文章条目。
  * @param right - 右侧文章条目。
+ * @param collator - 日期相同时比较标题的排序器。
  * @returns 适用于数组排序的比较结果。
  */
-function compareEntries(left: TagEntry, right: TagEntry) {
+function compareEntries(left: TagEntry, right: TagEntry, collator: Intl.Collator) {
   const leftTimestamp = resolvePostTimestamp({ date: left.date, updated: undefined })
   const rightTimestamp = resolvePostTimestamp({ date: right.date, updated: undefined })
 
-  return rightTimestamp - leftTimestamp || left.title.localeCompare(right.title)
+  return rightTimestamp - leftTimestamp || collator.compare(left.title, right.title)
 }
 
 /**
@@ -70,10 +71,11 @@ function compareEntries(left: TagEntry, right: TagEntry) {
  *
  * @param left - 左侧标签组。
  * @param right - 右侧标签组。
+ * @param collator - 文章数相同时比较标签名的排序器。
  * @returns 适用于数组排序的比较结果。
  */
-function compareGroups(left: TagGroup, right: TagGroup) {
-  return right.count - left.count || left.name.localeCompare(right.name)
+function compareGroups(left: TagGroup, right: TagGroup, collator: Intl.Collator) {
+  return right.count - left.count || collator.compare(left.name, right.name)
 }
 
 /**
@@ -115,14 +117,15 @@ function appendTaggedEntry(mapped: Map<string, MutableTagGroup>, taggedEntry: Ta
  * 将可变标签分组转换为 UI 消费的标签组。
  *
  * @param group - 待固化的可变标签分组。
+ * @param collator - 条目排序使用的排序器。
  * @returns 包含文章数量和稳定排序条目的标签组。
  */
-function finalizeTagGroup(group: MutableTagGroup): TagGroup {
+function finalizeTagGroup(group: MutableTagGroup, collator: Intl.Collator): TagGroup {
   return {
     id: group.id,
     name: group.name,
     count: group.entries.length,
-    entries: group.entries.slice().sort(compareEntries),
+    entries: group.entries.slice().sort((left, right) => compareEntries(left, right, collator)),
   }
 }
 
@@ -130,17 +133,20 @@ function finalizeTagGroup(group: MutableTagGroup): TagGroup {
  * 从文章列表构建标签聚合数据。
  *
  * @param sourcePosts - 待聚合的只读文章列表。
+ * @param locale - 同名次排序使用的语言标签，应传入站点语言；固定语言使构建机与浏览器排出相同顺序。
  * @returns 按文章数和标签名稳定排序的标签组。
  */
-export function buildTagGroups(sourcePosts: readonly Post[]) {
+export function buildTagGroups(sourcePosts: readonly Post[], locale = 'en') {
+  const collator = new Intl.Collator(locale)
+
   return Array.from(
     getVisibleSortedPosts(sourcePosts)
       .flatMap(createTaggedEntries)
       .reduce(appendTaggedEntry, new Map<string, MutableTagGroup>())
       .values(),
   )
-    .map(finalizeTagGroup)
-    .sort(compareGroups)
+    .map(group => finalizeTagGroup(group, collator))
+    .sort((left, right) => compareGroups(left, right, collator))
 }
 
 /**

@@ -101,13 +101,14 @@ function createCategoryNode(name: string, segments: string[]): MutableCategoryNo
  *
  * @param left - 左侧分类节点。
  * @param right - 右侧分类节点。
+ * @param collator - 其余条件相同时比较路径名的排序器。
  * @returns 适用于数组排序的比较结果。
  */
-function compareNodes(left: CategoryNode, right: CategoryNode) {
+function compareNodes(left: CategoryNode, right: CategoryNode, collator: Intl.Collator) {
   return getCategorySortBucket(left) - getCategorySortBucket(right)
     || right.total - left.total
     || right.childCount - left.childCount
-    || left.fullPath.localeCompare(right.fullPath)
+    || collator.compare(left.fullPath, right.fullPath)
 }
 
 /**
@@ -115,13 +116,14 @@ function compareNodes(left: CategoryNode, right: CategoryNode) {
  *
  * @param left - 左侧文章条目。
  * @param right - 右侧文章条目。
+ * @param collator - 日期相同时比较标题的排序器。
  * @returns 适用于数组排序的比较结果。
  */
-function compareEntries(left: CategoryEntry, right: CategoryEntry) {
+function compareEntries(left: CategoryEntry, right: CategoryEntry, collator: Intl.Collator) {
   const leftTimestamp = resolvePostTimestamp({ date: left.date, updated: undefined })
   const rightTimestamp = resolvePostTimestamp({ date: right.date, updated: undefined })
 
-  return rightTimestamp - leftTimestamp || left.title.localeCompare(right.title)
+  return rightTimestamp - leftTimestamp || collator.compare(left.title, right.title)
 }
 
 /**
@@ -166,12 +168,13 @@ function appendCategoryPath(root: MutableCategoryNode, post: Post) {
  * 将构建阶段的可变节点转换为 UI 消费的只读树节点结构。
  *
  * @param node - 待固化的可变分类节点。
+ * @param collator - 子节点与文章排序使用的排序器。
  * @returns 完成子节点和文章稳定排序的分类树节点。
  */
-function finalizeCategoryNode(node: MutableCategoryNode): CategoryNode {
+function finalizeCategoryNode(node: MutableCategoryNode, collator: Intl.Collator): CategoryNode {
   const children = Array.from(node.children.values())
-    .map(finalizeCategoryNode)
-    .sort(compareNodes)
+    .map(child => finalizeCategoryNode(child, collator))
+    .sort((left, right) => compareNodes(left, right, collator))
 
   return {
     name: node.name,
@@ -180,7 +183,7 @@ function finalizeCategoryNode(node: MutableCategoryNode): CategoryNode {
     depth: Math.max(node.segments.length - 1, 0),
     total: node.total,
     childCount: children.filter(isCountableCategoryNode).length,
-    entries: node.entries.slice().sort(compareEntries),
+    entries: node.entries.slice().sort((left, right) => compareEntries(left, right, collator)),
     children,
   }
 }
@@ -204,13 +207,15 @@ export function countCategoryNodes(nodes: CategoryNode[]): number {
  * 从文章列表构建分类树。
  *
  * @param sourcePosts - 待聚合的只读文章列表。
+ * @param locale - 同名次排序使用的语言标签，应传入站点语言；固定语言使构建机与浏览器排出相同顺序。
  * @returns 完成计数和稳定排序的顶层分类节点。
  */
-export function buildCategoryTree(sourcePosts: readonly Post[]) {
+export function buildCategoryTree(sourcePosts: readonly Post[], locale = 'en') {
+  const collator = new Intl.Collator(locale)
   const root = getVisibleSortedPosts(sourcePosts)
     .reduce(appendCategoryPath, createCategoryNode('All', []))
 
   return Array.from(root.children.values())
-    .map(finalizeCategoryNode)
-    .sort(compareNodes)
+    .map(node => finalizeCategoryNode(node, collator))
+    .sort((left, right) => compareNodes(left, right, collator))
 }

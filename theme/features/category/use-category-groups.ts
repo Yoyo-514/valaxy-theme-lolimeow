@@ -1,3 +1,4 @@
+import { useSiteConfig } from 'valaxy'
 import { computed } from 'vue'
 import { useSitePosts } from '../../shared/site'
 import { buildCategoryTree, countCategoryNodes } from './category'
@@ -9,8 +10,9 @@ import { buildCategoryTree, countCategoryNodes } from './category'
  */
 export function useCategoryGroups() {
   const posts = useSitePosts()
+  const config = useSiteConfig()
 
-  const categories = computed(() => buildCategoryTree(posts.value))
+  const categories = computed(() => buildCategoryTree(posts.value, config.value.lang))
   const totalCategories = computed(() => countCategoryNodes(categories.value))
 
   /**

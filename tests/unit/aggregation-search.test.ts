@@ -45,6 +45,28 @@ describe('post aggregation', () => {
     expect(tree[0].children[0].entries.map(entry => entry.path)).toEqual(['/b', '/a'])
     expect(buildCategoryTree([])).toEqual([])
   })
+
+  it('breaks ties with the given locale instead of the runtime default', () => {
+    const named = ['张三', '李四', '王五'].map(name => ({
+      path: `/${name}`,
+      title: name,
+      date: '2025-01-01',
+      tags: [name, 'shared'],
+      categories: [name],
+    })) as Post[]
+    const pinyin = ['李四', '王五', '张三']
+    const root = ['张三', '李四', '王五']
+
+    const zhTags = buildTagGroups(named, 'zh-CN')
+    expect(zhTags.map(group => group.name)).toEqual(['shared', ...pinyin])
+    expect(zhTags[0].entries.map(entry => entry.title)).toEqual(pinyin)
+    expect(buildCategoryTree(named, 'zh-CN').map(node => node.name)).toEqual(pinyin)
+
+    const enTags = buildTagGroups(named, 'en')
+    expect(enTags.map(group => group.name)).toEqual(['shared', ...root])
+    expect(enTags[0].entries.map(entry => entry.title)).toEqual(root)
+    expect(buildCategoryTree(named, 'en').map(node => node.name)).toEqual(root)
+  })
 })
 
 describe('search highlights', () => {
