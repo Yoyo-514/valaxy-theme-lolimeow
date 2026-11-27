@@ -51,6 +51,12 @@
 - 外壳 accent 用 `--lm-c-primary-text`。插件按钮底色是 accent 混合 8%，直接拿 `-primary-base` 当强调色，浅色模式下对比只有 1.76:1（卡片底）/ 1.68:1（按钮底），过不了 WCAG。
 - 图表调色做过又撤了：套主题色板反而更难认，固定 `theme` 还会让 `appearance` 失效。若重做：`color-mix()` 值在浏览器里是 `color(srgb … / a)`，Mermaid 解析不了，要先探针读 `color` 归一成 `rgb()`；setup 里访问 `document` 前加 SSR 守卫；不要从插件导入 helper 或类型，插件可选，会让未启用的站点构建失败。
 
+## 滚动性能
+
+- 全局背景层 `LmBackgroundLayer` 靠容器的 `position: fixed` 固定，图层不使用 `background-attachment: fixed`：后者让浏览器每次滚动都重绘整层（1x 屏实测同一段滚动的光栅任务 1233 → 272）。`fixed` 只是 Hero 封面的配置项。
+- 整页阅读表层（`layout.vue` 的 `.lm-page-surface-layer::before`）已经模糊过背景。叠在它上面的容器用 `lm-surface-panel` 的默认值（不输出 `backdrop-filter`）；只有直接压在未模糊内容上的容器（导航、Hero 部件、移动端抽屉、弹层）才传 `$blur`。
+- 模糊成本主要按可见元素个数算，每个 `backdrop-filter` 元素都是一次离屏合成：Hero 的 11 个社交图标各占视口 0.4%，合计比整屏表层还贵，所以图标只用半透明底。成组的小部件不要逐个加模糊。
+
 ## 依赖与工程检查
 
 - Valaxy `1.6.0` 声明 `unocss: ^66.11.0` 和 `magic-string: ^1.4.3`，当前安装的 UnoCSS 与 workspace catalog 均为 `66.13.0`，使用常规依赖解析。
