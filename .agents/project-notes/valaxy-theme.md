@@ -1,6 +1,6 @@
 # Lolimeow：Valaxy theme skill 本地补充
 
-本文件补充 `.agents/skills/valaxy-theme/` 的通用约定。当前安装版本为 Valaxy `1.2.0`、`valaxy-addon-waline` `0.2.1` 和主题直接依赖的 `@waline/client` `3.16.1`。升级后按实际安装包的实现、依赖声明与导出核对相关约束。
+本文件补充 `.agents/skills/valaxy-theme/` 的通用约定。当前安装版本为 Valaxy `1.6.0`、`valaxy-addon-waline` `0.2.2` 和主题直接依赖的 `@waline/client` `3.16.2`，主题 peer 为 `valaxy ^1.6.0`。升级后按实际安装包的实现、依赖声明与导出核对相关约束。
 
 ## 源码分发与入口
 
@@ -18,12 +18,13 @@
 - 普通图片仍由 `LmImage` 与 `usePostCardMediaState` 管理懒加载、超时和候选重试。组件封面走框架的静态图片回退，不要让图片超时逻辑误判组件状态。
 - 浏览器 API 必须在挂载后使用；同时检查组件在 SSG 和水合时是否输出一致内容。
 - `components/covers` 及其父目录必须在 dev 启动前就存在。实测：若 dev 启动后才创建该目录，封面虚拟模块仍保持启动时的空映射（组件名报 unknown），需要重启 dev。新增封面组件后请优先重启一次再排查代码。
-- `ValaxyCover` 的分层语义：`src` 图片在底层，`component` 叠在上面，两者同时渲染；图片只在组件失败时露出。因此组件背景透明时图片会透出，这是作者自己的选择。
-- 主题传入的 `src` 必须是**文章自己设置的** `cover`。列表卡片曾误用 `currentCover`（含主题自动补的随机/回退封面），结果组件内容被压在随机图片上；文章页与列表卡片现在都只使用作者封面。
+- `ValaxyCover` 的语义（Valaxy 1.6）：组件存在且未失败时只渲染组件，`src` 作为 prop 传给组件；组件未注册或渲染失败时才渲染 `src` 图片。两者不再叠层，需要底图的组件自己使用收到的 `src`。
+- 主题传入的 `src` 必须是**文章自己设置的** `cover`。列表卡片曾误用 `currentCover`（含主题自动补的随机/回退封面），结果组件拿到的是随机图片；文章页与列表卡片现在都只使用作者封面。
 
 ## 脚注预览
 
-- Valaxy 1.1 默认使用 Reka 弹层；`floating-vue` 是仍可显式选择的旧模式。
+- Valaxy 1.6 只保留 Reka 弹层，`floating-vue` 与 `footnote.preview` 选项已移除。
+- 标签以 `author-` 开头的脚注是作者旁注：引用与弹层带 `data-footnote-kind="author"`，弹层顶部多一个 `.va-footnote-label`。
 - 弹层传送到 `#valaxy-teleports`，不在文章的 DOM 子树内。样式入口是 `theme/styles/markdown/_footnotes.scss`，浮层覆盖使用独立的 `.va-footnote-popover.markdown-body` 等选择器。
 - 复用主题的阅读背景、文字、阴影与焦点令牌；保留框架的可用宽高限制、碰撞检测、悬停预览、键盘和触屏交互，不重新实现弹层状态。
 
@@ -35,9 +36,9 @@
 
 ## Waline 客户端与配置兼容
 
-- `valaxy-addon-waline@0.2.1` 精确依赖旧客户端 `3.4.1`，并且发布包缺少根导出。不要只依据上游仓库源码就移除 demo 中针对根导出的类型说明；应以实际发布包为准。
+- `valaxy-addon-waline@0.2.2` 依赖 `@waline/client ^3.16.2`，发布包带根导出与 `index.d.ts`，demo 直接 `import { addonWaline } from 'valaxy-addon-waline'`。
 - `LmWaline.vue` 从插件配置读取选项，进入文章时调用主题直接依赖的计数模块；靠近评论区才异步加载 `LmWalineClient.vue`。
-- `LmWalineClient.vue` 直接使用主题的 `@waline/client/component` 和配套样式，不再调用插件内的旧 `WalineClient`。计数由外层负责，不在客户端包装层重复执行。
+- `LmWalineClient.vue` 直接使用主题的 `@waline/client/component` 和配套样式，不调用插件内的 `WalineClient`。计数由外层负责，不在客户端包装层重复执行。
 - `theme/features/comment/waline-options.ts` 保留插件的 `cdn`、`types`、`emoji` 语义：内置表情组与自定义目录合并，显式空 `types` 可关闭内置组。
 - 评论外层按路由重新挂载，切页后重新计算计数路径与激活状态。**页面浏览计数只有 `LmWaline.vue` 一个所有者**，`LmWalineClient.vue` 不得再计数，否则会出现重复上报。
 - 验证计数时，dev 一旦加载启用评论的文章就会向真实服务 POST 一次 `/api/article`；这是对外部服务的写入，需先获得授权，并只做最小次数的观察。
@@ -52,7 +53,11 @@
 
 ## 依赖与工程检查
 
-- Valaxy `1.2.0` 声明 `unocss: ^66.11.0` 和 `magic-string: ^1.4.3`，当前安装的 UnoCSS 与 workspace catalog 均为 `66.11.0`，使用常规依赖解析。
+- Valaxy `1.6.0` 声明 `unocss: ^66.11.0` 和 `magic-string: ^1.4.3`，当前安装的 UnoCSS 与 workspace catalog 均为 `66.13.0`，使用常规依赖解析。
+- `d3-cloud` 为 `2.x`，自带类型声明，不安装 `@types/d3-cloud`。默认导出是同步的 `CloudLayout` 类，词云排布在 `theme/features/tag/use-packed-tag-cloud.ts`。
+- `pnpm-workspace.yaml` 的 `overrides` 把 devframe 系列固定在 `1.2.5`：`@valaxyjs/devtools@1.6.0` 精确依赖该版本，`@vitejs/devtools@0.8.0` 的 `^1.2.4` 会解析到 `1.4.0`，混用时 `pnpm dev` 启动报 `DTK0014`（构建不受影响）。升级 Valaxy 后核对两者的依赖声明，一致时删除这组 override。
+- 供 Node 单元测试直接导入的纯模块不能从 `'valaxy'` 导入运行时值：Node 下该入口解析到 `dist/node`，没有 `toTimestamp`、`formatDate` 等客户端导出。这类调用放在组合式函数里，例如 `theme/shared/site/use-site-posts.ts`。
+- SSR 与浏览器都会执行的排序不能依赖运行环境：字符串比较用带站点 `lang` 的 `Intl.Collator`，日期用站点 `timezone`。不传 locale 的 `localeCompare` 在构建机与访客语言不同时会造成水合不一致。
 - 仓库类型检查使用 `scripts/typecheck.mjs`。先生成 Valaxy 声明，再检查仓库自身诊断；不要把依赖源码的独立类型检查扩成当前任务阻断。
 - CI 的 pnpm 版本与本机可能不同；Valaxy 使用 Git 日期时也依赖 checkout 历史深度。涉及工具链时单独核查，不在无关 UI 修改中顺带重写工作流。
 

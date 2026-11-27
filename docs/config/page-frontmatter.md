@@ -34,7 +34,6 @@ cover: /images/cover.webp
 | `outline`         | `false` / `number` / `[number, number]` | Valaxy 大纲范围；主题最多展示前两级                |
 | `markdownClass`   | `string`                                | 自定义 Markdown 内容类名，建议保留 `markdown-body` |
 | `katex`           | `boolean`                               | 是否启用 KaTeX                                     |
-| `codepen`         | `boolean`                               | 是否启用 CodePen 支持                              |
 | `medium_zoom`     | `boolean`                               | 是否启用图片缩放                                   |
 | `codeHeightLimit` | `number`                                | 限制代码块高度，单位 px                            |
 | `from`            | `string` / `string[]`                   | 客户端重定向源路径                                 |
@@ -172,7 +171,7 @@ Valaxy 支持加密相关 Frontmatter 字段，是否可用取决于你的站点
 
 ## 主题支持边界
 
-Lolimeow 没有实现 `aside`、`sidebar`、`pageTitleClass`、`postTitleClass`、`time_warning`，也没有按文章 `type` 或 `url` 切换卡片的行为。需要扩展时请覆盖对应组件，而不要依赖这些 Frontmatter 字段。
+Lolimeow 没有实现 `aside`、`sidebar`、`time_warning`，也没有按文章 `type` 或 `url` 切换卡片的行为。需要扩展时请覆盖对应组件，而不要依赖这些 Frontmatter 字段。
 
 ## 相册与集合字段
 
