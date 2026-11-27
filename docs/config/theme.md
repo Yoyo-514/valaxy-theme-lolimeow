@@ -127,10 +127,9 @@ export default defineValaxyConfig({
 
 ## Vite 配置注入
 
-主题会在构建时向 vite 配置注入以下内容，均与用户站点配置组合而非覆盖：
+主题会在构建时向 vite 配置注入以下内容，与用户站点配置组合而非覆盖：
 
 - **SCSS 变量**：注入 `$lm-theme-colors` 与 `$lm-theme-tokens`。字符串形式的 `css.preprocessorOptions.scss.additionalData` 接在主题声明之后；函数形式接收带主题声明的源代码及原文件名，保留异步返回和 source map。
-- **SSG 页面后处理**：注入 `vite.ssgOptions.onPageRendered`，在构建产物中移除 KaTeX 字体 preload（数学字体改由浏览器按需加载，避免无公式页面也预加载全部公式字体）。若用户配置了 `vite.ssgOptions.onPageRendered`，主题会先调用用户回调再执行过滤。
 
 ## 工具按钮图标
 
