@@ -41,6 +41,7 @@
     "locales",
     "node",
     "pages",
+    "setup",
     "shared",
     "styles",
     "types",

@@ -12,6 +12,7 @@
 - Valaxy 在 Vite 里把 `valaxy-theme-lolimeow/` 整体别名到主题根目录，所以站点运行时仍能导入任意内部路径；`exports` 只约束 Node 解析和类型检查。
 - `theme/App.vue` 是常驻壳层：Valaxy 只挂载它一次，位于路由视图之外，与各布局是兄弟节点。背景、阅读表层、导航、抽屉、搜索弹层、回顶按钮放在这里；每个布局文件各自包一层 `<Layout>`，跨布局切页会整体重建，所以需要跨页保持的状态不能放进 `components/core/layout.vue`。
 - `App.vue` 与布局之间不能用 `provide` / `inject` 传值。两者靠 `styles/main.scss` 里的 `#app { relative isolate }` 共用一个层叠上下文，`--lm-z-*` 在其中直接比较；阅读表层相对 `#app` 绝对定位。
+- 首页历史恢复由 `setup/main.ts` 安装（每个应用一次，早于首次导航），实现在 `features/home/home-history.ts`。已展开页数存在 `history.state.lmHomePageCount`，首页首轮渲染就按它展开，`scrollBehavior` 直接交还 Router 保存的位置：Router 在 `nextTick` 之后的同一任务内完成滚动，中间没有渲染帧，不需要等待动画帧或暂停无限滚动的观察器。整页加载时把当前条目的页数重置为 1，与 SSG 首屏一致。
 - Valaxy 对 `layout: empty` 的页面不渲染主题 `App.vue`；站点自定义的其它布局即使不使用 `<Layout>` 也会带上背景和导航。
 
 ## 组件封面

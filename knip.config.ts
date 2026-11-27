@@ -24,6 +24,7 @@ export default {
         'components/**/*.vue',
         'layouts/**/*.vue',
         'pages/**/*.vue',
+        'setup/*.ts',
       ],
       project: ['**/*.{ts,vue}'],
     },

@@ -1,13 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
 import { useAppBackgroundLayers } from './features/background'
-import { useHomePaginationScrollBehavior } from './features/home'
 import { useLayoutShell } from './features/navigation'
 
 // Valaxy 只挂载一次本组件，且位于路由视图之外：这里的背景、阅读表层、导航、搜索与回顶按钮
 // 不随布局切换重建。背景运行时因此在整个会话内只有一份，切页不会打断随机轮换。
-const router = useRouter()
 const { t } = useI18n()
 const {
   closeDrawer,
@@ -23,8 +20,6 @@ const {
 } = useLayoutShell()
 // 清晰层与首页的模糊副本共用这一份图层数据，两者显示同一张图并同步淡入。
 const backgroundLayers = useAppBackgroundLayers()
-
-useHomePaginationScrollBehavior(router)
 </script>
 
 <template>
