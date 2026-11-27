@@ -20,8 +20,11 @@
   ],
   "exports": {
     ".": "./index.ts",
-    "./*": "./*",
     "./client": "./client/index.ts",
+    "./components/*": "./components/*",
+    "./layouts/*": "./layouts/*",
+    "./package.json": "./package.json",
+    "./styles/*": "./styles/*",
     "./theme": "./types/index.d.ts",
     "./types": "./types/index.d.ts"
   },

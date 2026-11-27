@@ -1,96 +1,25 @@
+// 主题的公开浏览器入口：主题配置，以及各内置页面背后的数据，供站点自己实现页面或覆盖组件时使用。
+// 其余 features/、shared/ 路径都是内部实现，随版本调整，不在此导出。
 /* eslint-disable perfectionist/sort-exports */
+
+export { useThemeConfig } from '../shared/config'
 
 export type { AboutSocialLink } from '../features/about'
 export { useAboutProfile } from '../features/about'
 
-export { useArticleHeaderMeta, useArticleTocState } from '../features/article'
-
 export type { ArchiveEntry, ArchiveGroup } from '../features/archive'
-export {
-  buildArchiveGroups,
-  normalizeArchiveCategories,
-  resolveArchiveYear,
-  useArchiveGroups,
-  useArchiveTimelineState,
-} from '../features/archive'
-
-export { useBackgroundRuntime, useResolvedBackground } from '../features/background'
+export { useArchiveGroups } from '../features/archive'
 
 export type { CategoryEntry, CategoryNode } from '../features/category'
-export {
-  buildCategoryTree,
-  countCategoryNodes,
-  normalizeCategorySegments,
-  useCategoryGroups,
-} from '../features/category'
+export { useCategoryGroups } from '../features/category'
 
-export type { TypewriterRenderOptions } from '../features/hero'
-export { useHeroMotto, useHeroStage, useTypewriter } from '../features/hero'
+export { usePinnedEntries } from '../features/home'
 
-export {
-  useHomePaginationScrollBehavior,
-  useHomePostFeed,
-  usePaginationItems,
-  usePinnedEntries,
-} from '../features/home'
+export type { ResolvedLinkGroup, ResolvedLinkItem } from '../features/link'
+export { useLinkGroups } from '../features/link'
 
-export type { LinkStatus, ResolvedLinkGroup, ResolvedLinkItem } from '../features/link'
-export { useLinkGroups, useLinkStatus } from '../features/link'
-
-export {
-  isExternalNavLink,
-  resolveInternalNavRoute,
-  shouldOpenNavLinkWithWindow,
-  shouldShowExternalNavIndicator,
-  useLayoutShell,
-  useMobileDrawer,
-  useNavActive,
-  useNavbarTools,
-  useNavbarVisibility,
-  useNavItemState,
-} from '../features/navigation'
-
-export {
-  POST_CARD_COVER_LOAD_TIMEOUT_MS,
-  usePostCardMediaState,
-  usePostCardViewModel,
-} from '../features/post'
-
-export type {
-  ProjectAction,
-  ResolvedProjectGroup,
-  ResolvedProjectItem,
-} from '../features/project'
+export type { ProjectAction, ResolvedProjectGroup, ResolvedProjectItem } from '../features/project'
 export { useProjectGroups } from '../features/project'
 
-export type {
-  LmFuseSearchItem,
-  LmFuseSearchResult,
-  LmSearchHighlightPart,
-} from '../features/search'
-export {
-  collectQueryRanges,
-  createHighlightParts,
-  mergeRanges,
-  resolveSearchText,
-  stripSearchHtml,
-  useLmFuseSearch,
-  useSearchModal,
-} from '../features/search'
-
-export type {
-  TagCloudSourceItem,
-  TagCloudViewItem,
-  TagEntry,
-  TagGroup,
-} from '../features/tag'
-export {
-  buildTagCloudItems,
-  buildTagGroups,
-  countTaggedPosts,
-  createTagId,
-  normalizeTags,
-  useTagGroups,
-} from '../features/tag'
-
-export { useThemeConfig } from '../shared/config'
+export type { TagEntry, TagGroup } from '../features/tag'
+export { useTagGroups } from '../features/tag'

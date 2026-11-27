@@ -22,7 +22,7 @@ interface TaggedEntry {
  * @param tags - 待归一化的标签字段。
  * @returns 去除空白、空值和重复项后的标签列表。
  */
-export function normalizeTags(tags: unknown) {
+function normalizeTags(tags: unknown) {
   if (Array.isArray(tags))
     return Array.from(new Set(tags.map(tag => String(tag).trim()).filter(Boolean)))
 
@@ -41,7 +41,7 @@ export function normalizeTags(tags: unknown) {
  * @param name - 标签名称。
  * @returns 由可读片段和稳定哈希组成的标签 ID。
  */
-export function createTagId(name: string) {
+function createTagId(name: string) {
   // 可读片段便于调试，哈希片段用于兜住中文或特殊字符归一化后的碰撞。
   const readable = encodeURIComponent(name)
     .replace(/%/g, '')

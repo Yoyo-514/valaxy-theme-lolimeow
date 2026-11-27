@@ -5,7 +5,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { clearBrowserTimeout, setBrowserTimeout } from '../../shared/browser'
 
 /** 文章卡片封面加载的最长等待时间，超时后进入候选切换流程。 */
-export const POST_CARD_COVER_LOAD_TIMEOUT_MS = 60_000
+const POST_CARD_COVER_LOAD_TIMEOUT_MS = 60_000
 
 /** 文章卡片媒体加载状态所需的响应式输入与失败处理选项。 */
 export interface UsePostCardMediaStateOptions {

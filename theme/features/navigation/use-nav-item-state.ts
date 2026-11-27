@@ -13,7 +13,7 @@ const HTTP_PROTOCOLS = new Set(['http:', 'https:'])
  * @param link - 待判断的导航链接。
  * @returns 浏览器环境中链接指向不同源 HTTP(S) 地址时返回 `true`。
  */
-export function isExternalNavLink(link: string) {
+function isExternalNavLink(link: string) {
   const currentWindow = getWindow()
   if (!currentWindow)
     return false

@@ -8,7 +8,7 @@ import { createPostEntry, getVisibleSortedPosts } from '../post'
  * @param categories - Valaxy 文章的分类字段。
  * @returns 去除空值和首尾空白后的分类列表。
  */
-export function normalizeArchiveCategories(categories: Post['categories']) {
+function normalizeArchiveCategories(categories: Post['categories']) {
   if (Array.isArray(categories))
     return categories.filter(Boolean).map(category => String(category).trim()).filter(Boolean)
 

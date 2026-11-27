@@ -151,7 +151,7 @@ pnpm -C theme pack
 
 主题按源码发布：`App.vue`、`components/`、`layouts/`、`pages/` 是框架入口；`features/` 按功能组织，较大的功能再分为 `background/runtime`、`hero/motto`、`home/history`、`home/pagination` 和 `navigation/drawer`。`shared/` 存放浏览器和通用工具，`node/` 负责配置与构建，测试分为 `tests/unit` 和 `tests/browser`。
 
-浏览器 API 从 `valaxy-theme-lolimeow/client` 导入，Node 配置与类型从根入口导入。`features/` 内部路径随实现调整，站点扩展优先使用公开 client 入口。
+`valaxy-theme-lolimeow/client` 导出 `useThemeConfig` 和各内置页面的数据（归档、分类、标签、友链、项目、关于、置顶），供站点自己实现页面时使用；Node 配置与类型从根入口导入。组件、布局和样式可以按 `components/`、`layouts/`、`styles/` 路径引用。`features/` 与 `shared/` 是内部实现，会随版本调整。
 
 ## 致谢
 

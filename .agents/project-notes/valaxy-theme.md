@@ -8,6 +8,8 @@
 - 本仓库的 Markdown 入口是 `theme/components/core/ValaxyMain.vue`，不是通用 skill 示例中的顶层路径。
 - 保留 `ValaxyMd` 的渲染链路。大纲继续在独立子组件中使用 `useOutline()`，不要在 Markdown 父组件里重复订阅内容更新。
 - `styles/index.ts` 是样式入口，避免从多个 setup 文件重复引入同一份样式。
+- 公开契约是 `package.json` 的 `exports`：根入口（Node 配置与类型）、`./client`、`./components/*`、`./layouts/*`、`./styles/*`。`client/index.ts` 只导出 `useThemeConfig` 和内置页面的数据组合式函数；`features/`、`shared/` 不对外，改动它们不算破坏性变更。Valaxy 通过 `valaxy-theme-<name>/package.json` 定位主题根目录，`./package.json` 这条导出不能删。
+- Valaxy 在 Vite 里把 `valaxy-theme-lolimeow/` 整体别名到主题根目录，所以站点运行时仍能导入任意内部路径；`exports` 只约束 Node 解析和类型检查。
 - `theme/App.vue` 是常驻壳层：Valaxy 只挂载它一次，位于路由视图之外，与各布局是兄弟节点。背景、阅读表层、导航、抽屉、搜索弹层、回顶按钮放在这里；每个布局文件各自包一层 `<Layout>`，跨布局切页会整体重建，所以需要跨页保持的状态不能放进 `components/core/layout.vue`。
 - `App.vue` 与布局之间不能用 `provide` / `inject` 传值。两者靠 `styles/main.scss` 里的 `#app { relative isolate }` 共用一个层叠上下文，`--lm-z-*` 在其中直接比较；阅读表层相对 `#app` 绝对定位。
 - Valaxy 对 `layout: empty` 的页面不渲染主题 `App.vue`；站点自定义的其它布局即使不使用 `<Layout>` 也会带上背景和导航。

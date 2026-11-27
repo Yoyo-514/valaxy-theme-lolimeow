@@ -53,7 +53,7 @@ function getCategorySortBucket(node: CategoryNode) {
  * @param categories - Valaxy 文章的分类字段。
  * @returns 非空分类路径段；没有有效分类时返回未分类路径。
  */
-export function normalizeCategorySegments(categories: Post['categories']) {
+function normalizeCategorySegments(categories: Post['categories']) {
   if (Array.isArray(categories)) {
     // 数组分类按层级段处理，保持和 "A/B/C" 字符串分类一致的树语义。
     const segments = categories

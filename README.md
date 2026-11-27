@@ -157,7 +157,7 @@ pnpm -C theme pack
 
 The theme ships source. Framework entries live in `App.vue`, `components/`, `layouts/`, and `pages/`. Larger features use `background/runtime`, `hero/motto`, `home/history`, `home/pagination`, and `navigation/drawer` subdirectories. Shared browser utilities live in `shared/`; configuration and build code live in `node/`. Tests are grouped under `tests/unit` and `tests/browser`.
 
-Import browser APIs from `valaxy-theme-lolimeow/client` and Node configuration or types from the root entry. Internal `features/` paths can change; site extensions should prefer the public client entry.
+`valaxy-theme-lolimeow/client` exports `useThemeConfig` and the data behind the built-in pages (archives, categories, tags, links, projects, about, pinned posts) for sites that build their own pages. Import Node configuration and types from the root entry. Components, layouts, and styles can be referenced through the `components/`, `layouts/`, and `styles/` paths. `features/` and `shared/` are internal and can change between versions.
 
 ## Acknowledgements
 
