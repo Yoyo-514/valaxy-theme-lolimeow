@@ -43,14 +43,13 @@
     "valaxy.config.ts"
   ],
   "peerDependencies": {
-    "valaxy": "^1.1.0",
+    "valaxy": "^1.6.0",
     "vue": "^3.5.0",
     "vue-i18n": "^11.0.0",
     "vue-router": "^5.0.0"
   },
   "dependencies": {
     "@iconify-json/ri": "catalog:",
-    "@types/d3-cloud": "catalog:",
     "@unhead/vue": "catalog:",
     "@vueuse/core": "catalog:",
     "@waline/client": "catalog:",

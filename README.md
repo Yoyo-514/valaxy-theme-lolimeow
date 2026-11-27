@@ -142,7 +142,7 @@ pnpm lint
 pnpm typecheck
 ```
 
-Supports Valaxy `1.x` starting from `1.1.0`. Node.js `>=22.12.0` is required.
+Supports Valaxy `1.x` starting from `1.6.0`. Node.js `>=22.12.0` is required.
 
 Build before the first typecheck to generate Valaxy declarations. Browser checks use the production preview and source fixtures:
 
