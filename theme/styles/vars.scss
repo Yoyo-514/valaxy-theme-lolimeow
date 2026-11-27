@@ -22,7 +22,7 @@ $common: (
   'radius-xs': 4px,
   'radius-sm': 8px,
   'radius-md': 12px,
-  'radius-full': 9999px
+  'radius-full': 9999px,
 ) !default;
 $common: map.merge((), $common);
 
@@ -49,7 +49,7 @@ $light: (
   'c-link-hover': var(--lm-c-primary-text-hover),
   // 行内代码
   'c-code-inline-text': var(--lm-c-primary-text),
-  'c-code-inline-bg': var(--lm-c-primary-soft)
+  'c-code-inline-bg': var(--lm-c-primary-soft),
 ) !default;
 $light: map.merge(palette.palette($lm-colors, 'light', map.get($light, 'c-bg-base'), $lm-tokens), $light);
 
@@ -75,7 +75,7 @@ $dark: (
   'c-link-hover': var(--lm-c-primary-text-hover),
   // 行内代码
   'c-code-inline-text': var(--lm-c-primary-text),
-  'c-code-inline-bg': var(--lm-c-primary-soft)
+  'c-code-inline-bg': var(--lm-c-primary-soft),
 ) !default;
 $dark: map.merge(palette.palette($lm-colors, 'dark', map.get($dark, 'c-bg-base'), $lm-tokens), $dark);
 
@@ -99,6 +99,6 @@ $z-index: (
   'z-overlay-panel': 390,
   'z-drawer': 500,
   'z-modal': 600,
-  'z-progress': 1024
+  'z-progress': 1024,
 ) !default;
 $z-index: map.merge((), $z-index);
