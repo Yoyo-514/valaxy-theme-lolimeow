@@ -1,4 +1,4 @@
-import { useWindowScroll } from '@vueuse/core'
+import { useWindowScrollY } from 'valaxy'
 import { ref, watch } from 'vue'
 import { getDocumentElement } from '../../shared/browser'
 import { NAVBAR_SCROLL_LOCK_ATTR } from './navbar-scroll-lock'
@@ -20,7 +20,7 @@ export function useNavbarVisibility(enabled = true) {
   /** 触发导航栏显隐切换所需的最小滚动距离。 */
   const minDelta = 8
 
-  const { y } = useWindowScroll()
+  const y = useWindowScrollY()
 
   watch(
     () => Math.max(0, y.value),

@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { useResizeObserver, useWindowScroll, useWindowSize } from '@vueuse/core'
+import { useResizeObserver, useWindowSize } from '@vueuse/core'
+import { useWindowScrollY } from 'valaxy'
 import { computed, onMounted, ref, shallowRef, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getDocumentBody, getDocumentElement, getWindow, prefersReducedMotion } from '../shared/browser'
 
 const { t } = useI18n()
-const { y } = useWindowScroll()
+const y = useWindowScrollY()
 const { height: viewportHeight } = useWindowSize({ initialHeight: 0 })
 const documentBody = shallowRef<HTMLElement>()
 const documentHeight = ref(0)
