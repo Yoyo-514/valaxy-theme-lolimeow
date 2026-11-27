@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { LmFuseSearchResult } from '../../features/search'
+import { useDebounceFn } from '@vueuse/core'
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useLmFuseSearch } from '../../features/search'
-import { createDebouncedFunction } from '../../shared/browser'
 
 const props = defineProps<{
   open: boolean
@@ -24,7 +24,7 @@ const selectedIndex = ref(-1)
 const router = useRouter()
 const { hasError, load, loading, results } = useLmFuseSearch(debouncedQuery)
 /** 将最新查询延迟同步到搜索功能，减少连续输入期间的重复检索。 */
-const updateDebouncedQuery = createDebouncedFunction((value: string) => {
+const updateDebouncedQuery = useDebounceFn((value: string) => {
   debouncedQuery.value = value
 }, SEARCH_QUERY_DEBOUNCE_MS)
 
@@ -67,7 +67,7 @@ watch(query, (value) => {
     return
   }
 
-  updateDebouncedQuery(normalizedValue)
+  void updateDebouncedQuery(normalizedValue)
 })
 
 onUnmounted(() => {

@@ -1,17 +1,3 @@
-/**
- * 判断当前代码是否同时具备浏览器的 `window` 与 `document` 运行环境。
- *
- * @returns 两个浏览器全局对象均可用时返回 `true`，SSR/SSG 环境返回 `false`。
- */
-/** @internal */
-export function isBrowser() {
-  return typeof window !== 'undefined' && typeof document !== 'undefined'
-}
-
-/** 浏览器 `window` 对象的非空类型，用于统一描述运行时窗口依赖。 */
-/** @internal */
-export type BrowserWindow = NonNullable<ReturnType<typeof getWindow>>
-
 /** 浏览器定时器标识类型，保持与 DOM `setTimeout` 返回值一致。 */
 export type BrowserTimeout = number
 
@@ -133,47 +119,4 @@ export function requestBrowserAnimationFrame(callback: FrameRequestCallback) {
 export function cancelBrowserAnimationFrame(frameId: BrowserAnimationFrame | undefined) {
   if (frameId !== undefined)
     getWindow()?.cancelAnimationFrame(frameId)
-}
-
-/**
- * 按 DOM 标准语义切换单个元素的 CSS 类名。
- *
- * @param element - 待操作的元素；不可用时安全跳过。
- * @param className - 待切换的 CSS 类名。
- * @param force - 指定时强制添加或移除；省略时按元素当前状态切换。
- */
-function toggleElementClass(element: Element | undefined, className: string, force?: boolean) {
-  if (!element)
-    return
-
-  if (force === undefined) {
-    element.classList.toggle(className)
-    return
-  }
-
-  element.classList.toggle(className, force)
-}
-
-/**
- * 同步切换文档根元素与正文元素上的主题状态类，以兼容不同样式挂载点。
- *
- * @param className - 待切换的 CSS 类名。
- * @param force - 指定时强制添加或移除；省略时按当前状态切换。
- */
-/** @internal */
-export function toggleDocumentClass(className: string, force?: boolean) {
-  // 主题级状态类同时写到 html/body，兼容 Valaxy 与第三方样式的不同挂载点。
-  toggleElementClass(getDocumentElement(), className, force)
-  toggleElementClass(getDocumentBody(), className, force)
-}
-
-/**
- * 从文档根元素与正文元素移除主题状态类，缺少文档时安全跳过。
- *
- * @param className - 待移除的 CSS 类名。
- */
-/** @internal */
-export function removeDocumentClass(className: string) {
-  getDocumentElement()?.classList.remove(className)
-  getDocumentBody()?.classList.remove(className)
 }

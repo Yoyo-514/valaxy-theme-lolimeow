@@ -1,7 +1,8 @@
 import type { MenuItem } from 'valaxy'
+import { useEventListener, useThrottleFn } from '@vueuse/core'
 import { useOutline } from 'valaxy'
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { createThrottledFunction, getDocument, getDocumentElement, getRootFontSize, getWindow } from '../../shared/browser'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { getDocument, getDocumentElement, getRootFontSize, getWindow } from '../../shared/browser'
 import { clamp } from '../../shared/utils'
 import { useTocScroll } from './use-toc-scroll'
 
@@ -104,7 +105,7 @@ function resolveActiveLink(items: TocItem[], scrollTop: number, currentDocument:
  *
  * @remarks
  * 目录仅展示前两级标题；滚动时按固定时长节流更新激活项，点击目录时短暂锁定
- * 导航栏滚动响应，并在组件卸载时移除事件监听与取消待执行的节流任务。
+ * 导航栏滚动响应；窗口监听随组件卸载自动移除。
  *
  * @returns 供桌面与移动目录组件共享的响应式状态和点击处理函数。
  */
@@ -138,28 +139,14 @@ export function useArticleTocState() {
     activeLink.value = resolveActiveLink(currentItems, scrollTop, currentDocument, currentWindow)
   }
 
-  const updateActiveLinkOnScroll = createThrottledFunction(updateActiveLink, ACTIVE_SCROLL_THROTTLE)
-
-  /** 移除目录滚动与尺寸监听，并取消尚未执行的节流更新。 */
-  function cleanupTocListeners() {
-    const currentWindow = getWindow()
-    currentWindow?.removeEventListener('scroll', updateActiveLinkOnScroll)
-    currentWindow?.removeEventListener('resize', updateActiveLink)
-    updateActiveLinkOnScroll.cancel()
-  }
+  useEventListener('scroll', useThrottleFn(updateActiveLink, ACTIVE_SCROLL_THROTTLE), { passive: true })
+  useEventListener('resize', updateActiveLink, { passive: true })
 
   onMounted(() => {
-    const currentWindow = getWindow()
-
     nextTick(() => {
       updateActiveLink()
     })
-
-    currentWindow?.addEventListener('scroll', updateActiveLinkOnScroll, { passive: true })
-    currentWindow?.addEventListener('resize', updateActiveLink, { passive: true })
   })
-
-  onUnmounted(cleanupTocListeners)
 
   watch(
     items,
