@@ -54,7 +54,8 @@
 ## 滚动性能
 
 - 全局背景层 `LmBackgroundLayer` 靠容器的 `position: fixed` 固定，图层不使用 `background-attachment: fixed`：后者让浏览器每次滚动都重绘整层（1x 屏实测同一段滚动的光栅任务 1233 → 272）。`fixed` 只是 Hero 封面的配置项。
-- 整页阅读表层（`layout.vue` 的 `.lm-page-surface-layer::before`）已经模糊过背景。叠在它上面的容器用 `lm-surface-panel` 的默认值（不输出 `backdrop-filter`）；只有直接压在未模糊内容上的容器（导航、Hero 部件、移动端抽屉、弹层）才传 `$blur`。
+- 整页阅读表层（`layout.vue` 的 `.lm-page-surface-layer`）后面只有静止的壁纸，不使用 `backdrop-filter`：非首页直接给 `LmBackgroundLayer` 的图片层加 `filter`；首页 Hero 区要露出清晰壁纸，表层内另放一份 `blurred` 副本，由表层的 `clip-path: inset(0)` 裁到阅读区域。两份视图共用 `useAppBackgroundLayers()` 的同一份状态，该组合式函数每个页面只调用一次，否则随机图会出现两张不同的图。
+- 阅读表层已经带着模糊过的壁纸。叠在它上面的容器用 `lm-surface-panel` 的默认值（不输出 `backdrop-filter`）；只有直接压在未模糊内容上的容器（导航、Hero 部件、移动端抽屉、弹层）才传 `$blur`。
 - 模糊成本主要按可见元素个数算，每个 `backdrop-filter` 元素都是一次离屏合成：Hero 的 11 个社交图标各占视口 0.4%，合计比整屏表层还贵，所以图标只用半透明底。成组的小部件不要逐个加模糊。
 
 ## 依赖与工程检查

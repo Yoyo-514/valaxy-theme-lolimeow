@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { useAppBackgroundLayers } from '../../features/background'
 import { useHomePaginationScrollBehavior } from '../../features/home'
 import { useLayoutShell } from '../../features/navigation'
 
@@ -15,6 +16,7 @@ const {
   closeSearch,
   headerVisible,
   isDrawerOpen,
+  isHomeLayout,
   isSearchOpen,
   navItems,
   openSearch,
@@ -22,13 +24,15 @@ const {
   showGlobalNotice,
   toggleDrawer,
 } = useLayoutShell()
+const backgroundLayers = useAppBackgroundLayers()
 
 useHomePaginationScrollBehavior(router)
 </script>
 
 <template>
   <div class="min-h-screen antialiased relative isolate">
-    <LmBackgroundLayer />
+    <!-- 非首页的阅读表层盖满整页，壁纸没有需要保持清晰的区域，直接模糊背景层。 -->
+    <LmBackgroundLayer :layers="backgroundLayers" :blurred="!isHomeLayout" />
 
     <button
       v-if="isDrawerOpen"
@@ -62,7 +66,14 @@ useHomePaginationScrollBehavior(router)
       @close="closeSearch"
     />
 
-    <div class="lm-page-surface-layer" :style="pageSurfaceStyle" aria-hidden="true" />
+    <div class="lm-page-surface-layer" :style="pageSurfaceStyle" aria-hidden="true">
+      <!-- 首页 Hero 区要露出清晰壁纸，阅读表层内另放一份模糊副本。 -->
+      <LmBackgroundLayer
+        v-if="isHomeLayout && (backgroundLayers.baseImageStyle || backgroundLayers.incomingImageStyle)"
+        :layers="backgroundLayers"
+        blurred
+      />
+    </div>
 
     <div v-if="showGlobalNotice" class="lm-global-notice">
       <LmNotice />
@@ -100,10 +111,13 @@ useHomePaginationScrollBehavior(router)
   bottom: 0;
   z-index: var(--lm-z-page-surface);
   pointer-events: none;
+  // clip-path 会连固定定位的后代一起裁剪：首页的模糊壁纸副本铺满视口，只在阅读区域内可见。
+  clip-path: inset(0);
 
-  // 模糊只占一个视口，避免长文章产生巨大的滤镜合成层和边缘绘制缝隙。
+  // 着色层盖在模糊壁纸之上。壁纸由背景图层自己模糊，这里不使用 backdrop-filter。
+  // 着色层只占一个视口，避免长文章产生与文档等高的合成层；
   // sticky 直接跟随文档滚动，无需 JS 测量；短页面限制在外层高度内。
-  &::before {
+  &::after {
     content: '';
     display: block;
     position: sticky;
@@ -112,7 +126,6 @@ useHomePaginationScrollBehavior(router)
     height: 100dvh;
     max-height: 100%;
     background: color-mix(in srgb, var(--lm-c-bg-glass) 62%, transparent);
-    backdrop-filter: blur(6px) saturate(1.04);
   }
 }
 </style>

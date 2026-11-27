@@ -58,6 +58,7 @@ export function useLayoutShell() {
     closeSearch,
     headerVisible,
     isDrawerOpen,
+    isHomeLayout,
     isSearchOpen,
     navItems,
     openSearch,
