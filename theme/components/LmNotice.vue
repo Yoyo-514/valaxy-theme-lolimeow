@@ -110,8 +110,7 @@ function closeNotice() {
   @include lm-surface-panel(
     color-mix(in srgb, var(--lm-c-bg-glass) 72%, transparent),
     color-mix(in srgb, var(--lm-c-border-hover) 42%, transparent),
-    0 14px 30px rgb(15 23 42 / 0.08),
-    14px
+    0 14px 30px rgb(15 23 42 / 0.08)
   );
 
   @apply mt-4 relative grid grid-cols-[auto_minmax(0,1fr)_auto] rounded-3 items-center gap-3 overflow-hidden border px-4 py-3 md:gap-3.5;
@@ -145,7 +144,7 @@ function closeNotice() {
     var(--lm-c-primary-soft),
     var(--lm-c-primary-border-subtle),
     0 8px 18px rgb(15 23 42 / 0.06),
-    10px
+    null
   );
 
   @apply relative z-[var(--lm-z-raised)] inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full;

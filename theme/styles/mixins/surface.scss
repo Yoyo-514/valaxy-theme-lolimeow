@@ -25,12 +25,16 @@
  * 2. 文章卡片
  * 3. 空状态
  * 4. 侧边模块
+ *
+ * 这些容器都叠在整页阅读表层（已模糊背景）之上，默认不再叠加一次 backdrop-filter：
+ * 嵌套模糊几乎看不出差别，却让每个容器都多一次离屏合成。
+ * 直接压在未模糊内容上的容器（Hero 部件、移动端抽屉）显式传入 `$blur`。
  */
 @mixin lm-surface-panel(
   $background: var(--lm-surface-panel-bg),
   $border-color: var(--lm-surface-panel-border),
   $shadow: var(--lm-surface-panel-shadow),
-  $blur: var(--lm-blur-panel)
+  $blur: null
 ) {
   @include lm-glass($blur, $background, $border-color, $shadow);
 }

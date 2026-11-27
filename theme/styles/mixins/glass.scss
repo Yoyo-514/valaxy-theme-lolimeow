@@ -4,7 +4,7 @@
  * 只处理所有 glass surface 共有的四件事：
  * 1. 背景色
  * 2. 边框
- * 3. 模糊
+ * 3. 模糊（`$blur` 为 `null` 时不输出，用于已经处在模糊表层之上的容器）
  * 4. 阴影
  */
 @mixin lm-glass(
@@ -15,6 +15,8 @@
 ) {
   background: $background;
   border: 1px solid $border-color;
-  backdrop-filter: blur($blur);
+  @if $blur {
+    backdrop-filter: blur($blur);
+  }
   box-shadow: $shadow;
 }

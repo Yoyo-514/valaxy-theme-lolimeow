@@ -99,8 +99,7 @@ onMounted(() => {
   @include lm-surface-panel(
     color-mix(in srgb, var(--lm-c-bg-glass) 62%, transparent),
     color-mix(in srgb, var(--lm-c-border) 68%, transparent),
-    0 10px 18px rgb(15 23 42 / 0.08),
-    var(--lm-blur-panel)
+    0 10px 18px rgb(15 23 42 / 0.08)
   );
   color: var(--lm-c-text-secondary);
 }

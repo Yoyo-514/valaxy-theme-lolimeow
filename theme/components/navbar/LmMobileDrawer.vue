@@ -133,7 +133,8 @@ function leave(el: Element) {
 @use '../../styles/mixins/surface' as *;
 
 .lm-mobile-nav-panel {
-  @include lm-surface-panel;
+  // 抽屉直接盖在正文上方，需要自己的模糊。
+  @include lm-surface-panel($blur: var(--lm-blur-panel));
 
   border-radius: 0;
   border-top: none;

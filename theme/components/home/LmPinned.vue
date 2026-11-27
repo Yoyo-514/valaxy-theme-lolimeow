@@ -83,8 +83,7 @@ const {
   @include lm-surface-panel(
     color-mix(in srgb, var(--lm-c-bg-glass) 30%, transparent),
     color-mix(in srgb, var(--lm-c-border-hover) 34%, transparent),
-    0 14px 28px rgb(15 23 42 / 0.08),
-    8px
+    0 14px 28px rgb(15 23 42 / 0.08)
   );
 
   @apply block overflow-hidden rounded-6 no-underline snap-start;
