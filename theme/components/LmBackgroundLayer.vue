@@ -15,12 +15,13 @@ const incomingImageVisible = computed(() => runtimeBackground.incomingImageVisib
 
 // 全局背景层只消费 app scope 的结果，不读取 hero.cover。
 // 这样首页 Hero 是否存在独立封面，不会反向影响整页壳层背景。
+// 容器已是 fixed 定位，图层不再使用 background-attachment: fixed：
+// 视觉相同，但后者会让浏览器在每次滚动时重绘整层。
 const baseImageStyle = computed(() => {
   if (!hasBaseImageLayer.value)
     return {}
 
   return createBackgroundImageStyle(runtimeBackground.currentImageUrl.value, {
-    fixed: background.value.fixed,
     position: background.value.position,
     size: background.value.size,
   })
@@ -31,7 +32,6 @@ const incomingImageStyle = computed(() => {
     return {}
 
   return createBackgroundImageStyle(runtimeBackground.incomingImageUrl.value, {
-    fixed: background.value.fixed,
     position: background.value.position,
     size: background.value.size,
   })

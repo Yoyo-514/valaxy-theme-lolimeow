@@ -51,7 +51,7 @@ interface ResolvedImageOptions extends NormalizedImageCandidates {
   position?: string
   /** 图片背景尺寸。 */
   size?: string
-  /** 图片背景是否固定到视口。 */
+  /** Hero 封面是否固定到视口；全局背景层自身固定定位，传 `false`。 */
   fixed: boolean
 }
 
@@ -225,7 +225,7 @@ function resolveGlobalImageBackground(
     overlayOpacity: backgroundImage.overlayOpacity,
     position: backgroundImage.position,
     size: backgroundImage.size,
-    fixed: backgroundImage.fixed ?? true,
+    fixed: false,
   })
 }
 
@@ -266,7 +266,7 @@ function createColorBackground(): ResolvedBackground {
     overlayOpacity: 0,
     position: DEFAULT_BACKGROUND_POSITION,
     size: DEFAULT_BACKGROUND_SIZE,
-    fixed: true,
+    fixed: false,
   }
 }
 

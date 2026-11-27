@@ -36,7 +36,6 @@ export default defineValaxyConfig({
         dark: '/images/background-dark.webp',
         position: 'center center',
         size: 'cover',
-        fixed: true,
         overlayOpacity: 0.3,
       },
     },
@@ -112,7 +111,6 @@ export default defineValaxyConfig({
 | `rotationInterval` | 多图轮换间隔，单位 ms | `12000`           |
 | `position`         | 背景图位置            | `'center center'` |
 | `size`             | 背景图尺寸            | `'cover'`         |
-| `fixed`            | 背景是否固定          | `true`            |
 | `overlayOpacity`   | 背景遮罩透明度        | `0.3`             |
 | `preload`          | 是否预加载首屏背景图  | `true`            |
 

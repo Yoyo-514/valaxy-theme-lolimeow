@@ -42,6 +42,6 @@ export interface ResolvedBackground {
   position: string
   /** 图片背景的 CSS 尺寸值。 */
   size: string
-  /** 图片背景是否相对视口固定。 */
+  /** Hero 封面是否相对视口固定；全局背景层自身固定定位，恒为 `false`。 */
   fixed: boolean
 }

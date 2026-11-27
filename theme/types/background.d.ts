@@ -55,11 +55,6 @@ export interface Background {
      */
     size?: string
     /**
-     * 图片是否固定
-     * @default true
-     */
-    fixed?: boolean
-    /**
      * 图片上层叠加遮罩透明度
      * @default 0.3
      */

@@ -25,7 +25,6 @@ export const defaultThemeConfig: ThemeConfig = {
       rotationInterval: 12000,
       position: 'center center',
       size: 'cover',
-      fixed: true,
       overlayOpacity: 0.3,
     },
     gradient: {

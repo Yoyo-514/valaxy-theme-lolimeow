@@ -30,7 +30,7 @@ describe('background resolution', () => {
         colorValue: 'var(--lm-c-bg-base)',
         overlayOpacity: 0,
         rotationEnabled: false,
-        fixed: true,
+        fixed: false,
       })
     }
   })
@@ -49,7 +49,7 @@ describe('background resolution', () => {
       imageUrl: '/first.jpg',
       fallbackImageUrl: '/first.jpg',
       staticImageUrls: ['/first.jpg', '/second.jpg'],
-      fixed: true,
+      fixed: false,
       overlayOpacity: 0.3,
       random: false,
       rotationEnabled: false,
