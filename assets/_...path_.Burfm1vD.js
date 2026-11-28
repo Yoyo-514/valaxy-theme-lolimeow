@@ -1,0 +1,1 @@
+import{C as e,N as t,V as n,y as r}from"./framework.o9ww31uj.js";import{i,r as a}from"./chunks/vue-router.BTKKHBFy.js";import{t as o}from"./route-block.ChiJXsfH.js";var s=e({__name:`[...path]`,setup(e){let o=i(),s=a();return t(()=>{s.path!==`/`&&s.path.endsWith(`/`)&&o.replace(s.path.slice(0,-1))}),(e,t)=>(n(),r(`div`))}});typeof o==`function`&&o(s);var c=s;export{c as default};

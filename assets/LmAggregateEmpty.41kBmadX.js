@@ -1,0 +1,1 @@
+import{C as e,Dt as t,V as n,g as r,t as i,y as a}from"./framework.o9ww31uj.js";var o={class:`lm-empty-state`},s={class:`lm-empty-state__label`},c=i(e({__name:`LmAggregateEmpty`,props:{label:{}},setup(e){return(i,c)=>(n(),a(`div`,o,[r(`p`,s,t(e.label),1)]))}}),[[`__scopeId`,`data-v-9f2e6fb2`]]);export{c as t};

@@ -1,0 +1,1 @@
+import{G as e,V as t,_ as n,t as r}from"./framework.o9ww31uj.js";var i={};function a(r,i){let a=e(`RouterView`);return t(),n(a)}var o=r(i,[[`render`,a]]);export{o as default};

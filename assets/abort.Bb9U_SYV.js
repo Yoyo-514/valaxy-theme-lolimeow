@@ -1,0 +1,1 @@
+function e(e,t){return t.aborted||typeof e==`object`&&!!e&&`name`in e&&e.name===`AbortError`}export{e as t};

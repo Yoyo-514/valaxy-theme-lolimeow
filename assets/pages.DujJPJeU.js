@@ -1,0 +1,1 @@
+import{t as e}from"./LmHomeContent.D0Pnvn5h.js";import{V as t,_ as n,t as r}from"./framework.o9ww31uj.js";import{t as i}from"./route-block.ChiJXsfH.js";var a={};function o(r,i){let a=e;return t(),n(a)}typeof i==`function`&&i(a);var s=r(a,[[`render`,o]]);export{s as default};

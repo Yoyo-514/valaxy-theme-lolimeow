@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html  lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/images/favicon.ico">
+    <script>
+    ;(function () {
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      const setting = localStorage.getItem('vueuse-color-scheme') || 'auto'
+      if (setting === 'dark' || (prefersDark && setting !== 'light'))
+        document.documentElement.classList.toggle('dark', true)
+    })()
+    </script>
+  <style type="text/css">
+    :root { color-scheme: light dark; --va-c-bg: #fff; }
+    html.dark { --va-c-bg: #000; }
+    html { background-color: var(--va-c-bg); }
+  </style><style id="valaxy-fouc">body{margin:0;opacity:0!important}</style><noscript><style>body{opacity:1!important}</style></noscript><script>(function foucGuardScript(maxDuration) {
+  var done = 0;
+  var observer = new MutationObserver(check);
+  var timer = maxDuration ? setTimeout(reveal, maxDuration) : void 0;
+  function reveal() {
+    if (done) return;
+    done = 1;
+    observer.disconnect();
+    clearTimeout(timer);
+    document.removeEventListener("load", check, true);
+    removeEventListener("load", reveal);
+    var s = document.getElementById("valaxy-fouc");
+    if (s) s.remove();
+  }
+  function check() {
+    if (!document.body) return;
+    var links = document.head.querySelectorAll('link[rel~="stylesheet"]');
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (!link.disabled && !link.sheet) return;
+    }
+    reveal();
+  }
+  observer.observe(document.documentElement, { childList: true });
+  observer.observe(document.head, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["media", "rel", "disabled"]
+  });
+  document.addEventListener("load", check, true);
+  addEventListener("load", reveal);
+})(5000)</script>
+    <script>
+    const locale = localStorage.getItem('valaxy-locale') || "zh-CN";
+    document.documentElement.setAttribute('lang', locale);
+    </script>
+    
+  <script type="module" crossorigin src="/assets/index.BF-w7G9g.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime.C_36Fl_j.js">
+  <link rel="modulepreload" crossorigin href="/assets/framework.o9ww31uj.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/vue-router.BTKKHBFy.js">
+  <link rel="modulepreload" crossorigin href="/assets/dist.CRYGDDcI.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/dayjs.Ce_2NVnF.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/vue-i18n.B5IoiDFg.js">
+  <link rel="modulepreload" crossorigin href="/assets/vue.BT5UveGE.Balzt9sT.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/pinia.CfYnRp-I.js">
+  <link rel="modulepreload" crossorigin href="/assets/client.CSLMac7B.js">
+  <link rel="modulepreload" crossorigin href="/assets/LmImage.BvnBp5A9.js">
+  <link rel="modulepreload" crossorigin href="/assets/LmNotice.-yFImlvy.js">
+  <link rel="modulepreload" crossorigin href="/assets/motion.B6Z64C-v.js">
+  <link rel="modulepreload" crossorigin href="/assets/navigation.CL0z9ZCl.js">
+  <link rel="modulepreload" crossorigin href="/assets/sanitize.DgVZ_sV9.js">
+  <link rel="modulepreload" crossorigin href="/assets/clamp.D7k6Oux1.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/nprogress.BQ1vwzg1.js">
+  <link rel="stylesheet" crossorigin href="/assets/style.D_L4lGCN.css">
+<link rel="modulepreload" crossorigin href="/assets/LmImage.BvnBp5A9.js">
+<link rel="modulepreload" crossorigin href="/assets/notes.BTp_pm_k.js">
+<link rel="modulepreload" crossorigin href="/assets/ValaxyMain.DCWMD4ru.js">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev Notes - Valaxy Theme Lolimeow</title>
+<link rel="preload" as="image" href="/images/background1.webp" data-hid="lm-bg-preload:/images/background1.webp">
+<meta property="og:locale:alternate" content="en">
+<meta name="description" content="How about writing some dev notes?">
+<meta property="og:description" content="How about writing some dev notes?">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:site_name" content="Valaxy Theme Lolimeow">
+<meta property="og:title" content="Dev Notes">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lolimeow.yoyo514.top/notes/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:description" content="How about writing some dev notes?">
+<meta name="twitter:title" content="Dev Notes">
+<link rel="icon" href="/images/favicon.ico" type="image/png">
+<meta name="generator" content="Valaxy 1.6.0">
+<link rel="alternate" type="application/rss+xml" title="Valaxy Theme Lolimeow" href="https://lolimeow.yoyo514.top/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Valaxy Theme Lolimeow" href="https://lolimeow.yoyo514.top/atom.xml">
+<link rel="canonical" href="https://lolimeow.yoyo514.top/notes/">
+</head>
+<body>
+  <div id="app"><!--[--><!--[--><!--[--><!-- 非首页的阅读表层盖满整页，壁纸没有需要保持清晰的区域，直接模糊背景层。 --><div class="pointer-events-none inset-0 fixed z-[var(--lm-z-base)] overflow-hidden" aria-hidden="true" data-v-a917339f data-v-1c8af83a><div class="lm-bg-layer" style="background-color:var(--lm-c-bg-base);" data-v-1c8af83a></div><div class="lm-bg-image--blurred lm-bg-layer lm-bg-image" style="background-image:url(/images/background1.webp);background-position:center center;background-size:cover;background-attachment:scroll;" data-v-1c8af83a></div><!----><div class="lm-bg-layer" style="opacity:0.3;background:linear-gradient(180deg, var(--lm-c-overlay-base), var(--lm-c-overlay-tint));" data-v-1c8af83a></div></div><div class="lm-page-surface-layer" style="top:0px;" aria-hidden="true" data-v-a917339f><!-- 首页 Hero 区要露出清晰壁纸，阅读表层内另放一份模糊副本。 --><!----></div><!----><div class="translate-y-0 transition-transform duration-250 ease-in-out inset-x-0 top-0 fixed z-[var(--lm-z-navbar)]" data-v-a917339f><div class="w-full" data-v-a917339f><nav class="lm-nav flex flex-col w-full transition-transform duration-250 ease-in-out relative" data-v-a917339f data-v-06a3a0a4><div class="px-4 py-2 flex gap-3 w-full items-center sm:px-5" data-v-06a3a0a4><a href="/" class="lm-nav-brand" aria-label="My Blog" data-v-06a3a0a4 data-v-f23c5650><img src="/images/favicon.ico" alt="logo" width="32" height="32" loading="eager" decoding="async" class="lm-nav-brand__logo" data-v-f23c5650><span class="lm-nav-brand__title" data-v-f23c5650>My Blog</span></a><div class="text-sm leading-6 ml-auto hidden items-center md:flex md:gap-3.5 xl:gap-5" data-v-06a3a0a4><!--[--><div class="lm-nav-item-shell" data-v-06a3a0a4 data-v-1db3c1e9><a href="/" class="va-link lm-nav-item text-[var(--lm-c-text-secondary)] opacity-86" rel="noopener" data-v-1db3c1e9><!--[--><span class="lm-nav-link-content" data-v-1db3c1e9 data-v-8a569f6e><span class="i-ri-home-line lm-nav-link-content__icon" data-v-8a569f6e></span><span class="lm-nav-link-content__text" data-v-8a569f6e>首页</span><!----><!--[--><!--]--></span><!--]--></a><!----></div><div class="lm-nav-item-shell" data-v-06a3a0a4 data-v-1db3c1e9><a href="/archives/" class="va-link lm-nav-item text-[var(--lm-c-text-secondary)] opacity-86" rel="noopener" data-v-1db3c1e9><!--[--><span class="lm-nav-link-content" data-v-1db3c1e9 data-v-8a569f6e><span class="i-ri-archive-line lm-nav-link-content__icon" data-v-8a569f6e></span><span class="lm-nav-link-content__text" data-v-8a569f6e>归档</span><!----><!--[--><!--]--></span><!--]--></a><!----></div><div class="lm-nav-item-shell" data-v-06a3a0a4 data-v-1db3c1e9><a href="/categories/" class="va-link lm-nav-item text-[var(--lm-c-text-secondary)] opacity-86" rel="noopener" data-v-1db3c1e9><!--[--><span class="lm-nav-link-content" data-v-1db3c1e9 data-v-8a569f6e><span class="i-ri-folder-line lm-nav-link-content__icon" data-v-8a569f6e></span><span class="lm-nav-link-content__text" data-v-8a569f6e>分类</span><!----><!--[--><!--]--></span><!--]--></a><!----></div><div class="lm-nav-item-shell" data-v-06a3a0a4 data-v-1db3c1e9><a href="/tags/" class="va-link lm-nav-item text-[var(--lm-c-text-secondary)] opacity-86" rel="noopener" data-v-1db3c1e9><!--[--><span class="lm-nav-link-content" data-v-1db3c1e9 data-v-8a569f6e><span class="i-ri-price-tag-3-line lm-nav-link-content__icon" data-v-8a569f6e></span><span class="lm-nav-link-content__text" data-v-8a569f6e>标签</span><!----><!--[--><!--]--></span><!--]--></a><!----></div><div class="lm-nav-item-shell" data-v-06a3a0a4 data-v-1db3c1e9><a href="/projects/" class="va-link lm-nav-item text-[var(--lm-c-text-secondary)] opacity-86" rel="noopener" data-v-1db3c1e9><!--[--><span class="lm-nav-link-content" data-v-1db3c1e9 data-v-8a569f6e><span class="i-ri-apps-2-line lm-nav-link-content__icon" data-v-8a569f6e></span><span class="lm-nav-link-content__text" data-v-8a569f6e>项目</span><!----><!--[--><!--]--></span><!--]--></a><!----></div><div class="lm-nav-item-shell" data-v-06a3a0a4 data-v-1db3c1e9><a href="/links/" class="va-link lm-nav-item text-[var(--lm-c-text-secondary)] opacity-86" rel="noopener" data-v-1db3c1e9><!--[--><span class="lm-nav-link-content" data-v-1db3c1e9 data-v-8a569f6e><span class="i-ri-links-line lm-nav-link-content__icon" data-v-8a569f6e></span><span class="lm-nav-link-content__text" data-v-8a569f6e>友链</span><!----><!--[--><!--]--></span><!--]--></a><!----></div><div class="lm-nav-item-shell" data-v-06a3a0a4 data-v-1db3c1e9><a href="/about/" class="va-link lm-nav-item text-[var(--lm-c-text-secondary)] opacity-86" rel="noopener" data-v-1db3c1e9><!--[--><span class="lm-nav-link-content" data-v-1db3c1e9 data-v-8a569f6e><span class="i-ri-user-line lm-nav-link-content__icon" data-v-8a569f6e></span><span class="lm-nav-link-content__text" data-v-8a569f6e>关于</span><!----><!--[--><!--]--></span><!--]--></a><!----></div><!--]--></div><div class="lm-nav-tools" data-v-06a3a0a4 data-v-377cb833><button type="button" class="lm-nav-tools__button" aria-label="打开搜索" data-v-377cb833><div i-ri-search-line data-v-377cb833></div></button><button type="button" class="lm-nav-tools__button" aria-label="切换深色模式" data-v-377cb833><div class="i-ri-sun-line" data-v-377cb833></div></button><button type="button" class="lm-nav-tools__menu-button" aria-expanded="false" aria-label="切换移动端导航" data-v-377cb833><span class="lm-nav-tools__menu-lines" data-v-377cb833><!--[--><span class="w-4 lm-nav-tools__menu-line" data-v-377cb833></span><span class="w-4 lm-nav-tools__menu-line" data-v-377cb833></span><span class="w-4 lm-nav-tools__menu-line" data-v-377cb833></span><!--]--></span></button></div></div></nav><!----></div></div><!--[--><!----><!--]--><div class="lm-helper-stage" data-v-a917339f data-v-799a30d2><!----></div><!--]--><!--[--><!--]--><!----><!--]--><!--[--><!-- 背景、阅读表层、导航、搜索与回顶按钮由主题的 App.vue 常驻渲染，这里只放随页面变化的文档流内容。 --><div class="min-h-screen" data-v-dad82e9e><!----><main class="w-full relative z-[var(--lm-z-content)]" data-v-dad82e9e><!--[--><div class="mx-auto px-4 max-w-3xl sm:px-6 xl:px-0 xl:max-w-5xl"><main><div w="full" flex="~"><!--[--><div class="content" flex="~ col grow" w="full" p="lt-md:0"><!--[--><!--]--><!--[--><!--]--><!--[--><div class="markdown-body pb-4 max-w-none prose dark:prose-invert"><article class="markdown-body"><!--[--><!--[--><p>How about writing some dev notes?</p><!--]--><!--[--><!--]--><!--]--><!----><!----></article></div><!--[--><!--]--><!--]--></div><!--[--><!--]--><!--[--><!--]--><!--[--><!--]--><!--[--><!--]--><!--[--><!--]--><!--]--></div><!--[--><!--]--></main></div><!--]--></main><!-- 浮层与正文、页脚同级，避免被正文的层叠上下文限制。 --><!--[--><!--]--><footer class="lm-footer" data-v-dad82e9e data-v-31cf4360><div class="lm-footer__glow" aria-hidden="true" data-v-31cf4360></div><div class="lm-footer__inner" data-v-31cf4360><div class="lm-footer__copyright" data-v-31cf4360><span class="lm-footer__year" data-v-31cf4360> Copyright © <!--[-->2023 - <!--]--> 2026</span><a class="lm-footer__icon" title="" style="color:var(--lm-c-primary-base);" rel="noopener" data-v-31cf4360><span class="i-ri-heart-fill" data-v-31cf4360></span></a><span class="lm-footer__author" data-v-31cf4360>Yoyo</span></div><div class="lm-footer__powered" data-v-31cf4360><span data-v-31cf4360>由 <span data-v-31cf4360><a href="https://valaxy.site" target="_blank" rel="noopener noreferrer" data-v-31cf4360>Valaxy</a> v1.6.0</span> 驱动</span><span class="lm-footer__dot" aria-hidden="true" data-v-31cf4360></span><span data-v-31cf4360>主题 <a href="https://github.com/Yoyo-514/valaxy-theme-lolimeow" title="valaxy-theme-lolimeow" target="_blank" rel="noopener" data-v-31cf4360>Lolimeow</a> v1.3.0</span></div><!----><!--[--><!--]--></div></footer></div><!--]--><!--]--></div><script>window.__INITIAL_STATE__='{"pinia":{"routerStore":{},"app":{"showLoading":true}}}'</script><script type="application/ld+json" data-hid="schema-org-graph">{"@context":"https://schema.org","@graph":[{"@id":"https://lolimeow.yoyo514.top/#identity","@type":"Person","name":"Yoyo","url":"https://lolimeow.yoyo514.top/","image":{"@id":"https://lolimeow.yoyo514.top/notes/#/schema/image/1"},"sameAs":["https://im.qq.com/","https://github.com/yourname","https://weibo.com/","https://www.douban.com/","https://music.163.com/","https://www.zhihu.com/","https://space.bilibili.com/","https://weixin.qq.com/","https://twitter.com/","https://web.telegram.org/"]},{"@id":"https://lolimeow.yoyo514.top/#website","@type":"WebSite","description":"Valaxy Theme Lolimeow.","inLanguage":"zh-CN","name":"Valaxy Theme Lolimeow","url":"https://lolimeow.yoyo514.top/","publisher":{"@id":"https://lolimeow.yoyo514.top/#identity"}},{"@id":"https://lolimeow.yoyo514.top/notes/#webpage","@type":"WebPage","dateModified":"2026-11-28T00:09:27.000Z","datePublished":"2026-11-28T00:09:27.000Z","description":"How about writing some dev notes?","name":"Dev Notes","url":"https://lolimeow.yoyo514.top/notes/","breadcrumb":{"@id":"https://lolimeow.yoyo514.top/notes/#breadcrumb"},"isPartOf":{"@id":"https://lolimeow.yoyo514.top/#website"},"potentialAction":[{"@type":"ReadAction","target":["https://lolimeow.yoyo514.top/notes/"]}]},{"@id":"https://lolimeow.yoyo514.top/notes/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"Valaxy Theme Lolimeow","item":"https://lolimeow.yoyo514.top/","position":1},{"@type":"ListItem","name":"Dev Notes","item":"https://lolimeow.yoyo514.top/notes/","position":2}]},{"@id":"https://lolimeow.yoyo514.top/notes/#/schema/image/1","@type":"ImageObject","contentUrl":"https://lolimeow.yoyo514.top/images/avatar.jpg","inLanguage":"zh-CN","url":"https://lolimeow.yoyo514.top/images/avatar.jpg"}]}</script>
+  <div id="valaxy-teleports"></div>
+  
+</body>
+</html>

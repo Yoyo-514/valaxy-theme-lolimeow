@@ -1,0 +1,1 @@
+import{o as e}from"./dist.CRYGDDcI.js";import{c as t}from"./LmNotice.-yFImlvy.js";var n=`(prefers-reduced-motion: reduce)`;function r(){return t()?.matchMedia(n).matches??!1}function i(){return e(n)}export{i as n,r as t};
