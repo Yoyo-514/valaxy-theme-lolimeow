@@ -62,7 +62,6 @@
     "tabbable": "catalog:"
   },
   "devDependencies": {
-    "valaxy": "catalog:",
-    "valaxy-addon-waline": "catalog:"
+    "valaxy": "catalog:"
   }
 }

@@ -29,7 +29,8 @@ export default {
       project: ['**/*.{ts,vue}'],
     },
     'demo': {
-      entry: ['*.config.ts', 'pages/**/*.vue'],
+      // components/ 由 Valaxy 自动注册，文章通过 frontmatter（如 coverComponent）按名称引用。
+      entry: ['*.config.ts', 'pages/**/*.vue', 'components/**/*.vue'],
       project: ['*.ts', '**/*.vue'],
       ignoreDependencies: ['@iconify-json/ri'],
     },
