@@ -1,6 +1,6 @@
 # Lolimeow：Valaxy theme skill 本地补充
 
-本文件补充 `.agents/skills/valaxy-theme/` 的通用约定。当前安装版本为 Valaxy `1.6.0`、`valaxy-addon-waline` `0.2.2` 和主题直接依赖的 `@waline/client` `3.16.2`，主题 peer 为 `valaxy ^1.6.0`。升级后按实际安装包的实现、依赖声明与导出核对相关约束。
+本文件补充 `.agents/skills/valaxy-theme/` 的通用约定。当前安装版本为 Valaxy `1.6.4`、`valaxy-addon-waline` `0.2.3` 和主题直接依赖的 `@waline/client` `3.16.3`，主题 peer 为 `valaxy ^1.6.0`。升级后按实际安装包的实现、依赖声明与导出核对相关约束。
 
 ## 源码分发与入口
 
@@ -42,7 +42,7 @@
 
 ## Waline 客户端与配置兼容
 
-- `valaxy-addon-waline@0.2.2` 依赖 `@waline/client ^3.16.2`，发布包带根导出与 `index.d.ts`，demo 直接 `import { addonWaline } from 'valaxy-addon-waline'`。
+- `valaxy-addon-waline@0.2.3` 依赖 `@waline/client ^3.16.3`，发布包带根导出与 `index.d.ts`，demo 直接 `import { addonWaline } from 'valaxy-addon-waline'`。
 - `LmWaline.vue` 从插件配置读取选项，进入文章时调用主题直接依赖的计数模块；靠近评论区才异步加载 `LmWalineClient.vue`。
 - `LmWalineClient.vue` 直接使用主题的 `@waline/client/component` 和配套样式，不调用插件内的 `WalineClient`。计数由外层负责，不在客户端包装层重复执行。
 - `theme/features/comment/waline-options.ts` 保留插件的 `cdn`、`types`、`emoji` 语义：内置表情组与自定义目录合并，显式空 `types` 可关闭内置组。
@@ -66,9 +66,9 @@
 
 ## 依赖与工程检查
 
-- Valaxy `1.6.0` 声明 `unocss: ^66.11.0` 和 `magic-string: ^1.4.3`，当前安装的 UnoCSS 与 workspace catalog 均为 `66.13.0`，使用常规依赖解析。
+- Valaxy `1.6.4` 声明 `unocss: ^66.13.0` 和 `magic-string: ^1.4.5`，当前安装的 UnoCSS 与 workspace catalog 均为 `66.13.1`，使用常规依赖解析。
 - `d3-cloud` 为 `2.x`，自带类型声明，不安装 `@types/d3-cloud`。默认导出是同步的 `CloudLayout` 类，词云排布在 `theme/features/tag/use-packed-tag-cloud.ts`。
-- `pnpm-workspace.yaml` 的 `overrides` 把 devframe 系列固定在 `1.2.5`：`@valaxyjs/devtools@1.6.0` 精确依赖该版本，`@vitejs/devtools@0.8.0` 的 `^1.2.4` 会解析到 `1.4.0`，混用时 `pnpm dev` 启动报 `DTK0014`（构建不受影响）。升级 Valaxy 后核对两者的依赖声明，一致时删除这组 override。
+- Valaxy DevTools `1.6.4` 与 Vite DevTools `0.8.3` 共用 Devframe `1.4.0`，UnoCSS Inspector 独立使用 `1.2.6`。如果 dev 启动报 `DTK0014`，先检查前两者在锁文件中是否共用同一版本。
 - 供 Node 单元测试直接导入的纯模块不能从 `'valaxy'` 导入运行时值：Node 下该入口解析到 `dist/node`，没有 `toTimestamp`、`formatDate` 等客户端导出。这类调用放在组合式函数里，例如 `theme/shared/site/use-site-posts.ts`。
 - SSR 与浏览器都会执行的排序不能依赖运行环境：字符串比较用带站点 `lang` 的 `Intl.Collator`，日期用站点 `timezone`。不传 locale 的 `localeCompare` 在构建机与访客语言不同时会造成水合不一致。
 - 仓库类型检查使用 `scripts/typecheck.mjs`。先生成 Valaxy 声明，再检查仓库自身诊断；不要把依赖源码的独立类型检查扩成当前任务阻断。
