@@ -1,0 +1,1 @@
+import{H as e,K as t,t as n,v as r}from"./framework.DwAHAb_z.js";var i={};function a(n,i){let a=t(`RouterView`);return e(),r(a)}var o=n(i,[[`render`,a]]);export{o as default};

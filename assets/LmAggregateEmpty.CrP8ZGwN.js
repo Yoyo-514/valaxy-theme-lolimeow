@@ -1,0 +1,1 @@
+import{H as e,Ot as t,_ as n,b as r,t as i,w as a}from"./framework.DwAHAb_z.js";var o={class:`lm-empty-state`},s={class:`lm-empty-state__label`},c=i(a({__name:`LmAggregateEmpty`,props:{label:{}},setup(i){return(a,c)=>(e(),r(`div`,o,[n(`p`,s,t(i.label),1)]))}}),[[`__scopeId`,`data-v-9f2e6fb2`]]);export{c as t};
