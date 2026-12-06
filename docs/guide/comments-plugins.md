@@ -16,6 +16,21 @@ export default defineSiteConfig({
 })
 ```
 
+## 延迟加载评论
+
+默认在页面挂载后加载评论。若要沿用旧版 Lolimeow 接近视口才加载的行为，在 `site.config.ts` 的 `comment` 中设置 `lazy: true`：
+
+```ts
+export default defineSiteConfig({
+  comment: {
+    enable: true,
+    lazy: true,
+  },
+})
+```
+
+文章可在 frontmatter 设置 `lazyComment: true` 或 `lazyComment: false`，覆盖站点设置。这两个配置字段由 Valaxy `1.6.1` 起提供。延迟加载只影响评论列表和编辑器，Waline 阅读量与评论数仍在进入文章时更新。
+
 ## 使用 Waline
 
 安装插件：

@@ -41,13 +41,15 @@ for (const width of [412, 1350]) {
   })
 }
 
-test('article navigation resets comment activation and uses the new counter path', async ({ page }) => {
+test('an eager page override loads comments before scrolling and navigation uses the new counter path', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 400 })
   const requests: Request[] = []
   page.on('request', request => requests.push(request))
-  await page.goto('/posts/hello-valaxy')
+  await page.goto('/posts/test')
   await waitForHydration(page)
-  await page.locator('.lm-comment').scrollIntoViewIfNeeded()
   await expect(page.locator('[data-waline]')).toBeAttached()
+  const distance = await page.locator('.lm-comment').evaluate(element => element.getBoundingClientRect().top - innerHeight)
+  expect(distance).toBeGreaterThan(400)
 
   const next = page.locator('.lm-post-nav__item').first()
   const path = await next.getAttribute('href')

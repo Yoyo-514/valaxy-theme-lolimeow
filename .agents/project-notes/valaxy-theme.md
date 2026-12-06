@@ -43,7 +43,7 @@
 ## Waline 客户端与配置兼容
 
 - `valaxy-addon-waline@0.2.3` 依赖 `@waline/client ^3.16.3`，发布包带根导出与 `index.d.ts`，demo 直接 `import { addonWaline } from 'valaxy-addon-waline'`。
-- `LmWaline.vue` 从插件配置读取选项，进入文章时调用主题直接依赖的计数模块；靠近评论区才异步加载 `LmWalineClient.vue`。
+- `LmWaline.vue` 从插件配置读取选项，进入文章时调用主题直接依赖的计数模块。`LmComment.vue` 按 `lazyComment ?? comment.lazy` 决定客户端何时激活：默认在页面挂载后加载，开启延迟时在接近视口 `400px` 时加载；demo 显式开启延迟加载。
 - `LmWalineClient.vue` 直接使用主题的 `@waline/client/component` 和配套样式，不调用插件内的 `WalineClient`。计数由外层负责，不在客户端包装层重复执行。
 - `theme/features/comment/waline-options.ts` 保留插件的 `cdn`、`types`、`emoji` 语义：内置表情组与自定义目录合并，显式空 `types` 可关闭内置组。
 - 评论外层按路由重新挂载，切页后重新计算计数路径与激活状态。**页面浏览计数只有 `LmWaline.vue` 一个所有者**，`LmWalineClient.vue` 不得再计数，否则会出现重复上报。

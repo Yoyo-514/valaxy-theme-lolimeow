@@ -1,6 +1,7 @@
 ---
 title: Valaxy Test 文章内容测试
 date: 2022-03-23
+lazyComment: false
 categories:
   - AAA
   - BBB

@@ -115,5 +115,6 @@ export default defineSiteConfig({
 
   comment: {
     enable: true,
+    lazy: true,
   },
 })
